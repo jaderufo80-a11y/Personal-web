@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JADE L. RUFO - Quantum Software Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(ellipse at center, #0f0f23 0%, #000000 70%);
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        .orbitron { font-family: 'Orbitron', monospace; }
+        .space-mono { font-family: 'Space Mono', monospace; }
+        
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #00ffff 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.7;
+        }
+        
+        /* Advanced Particle System */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: #00ffff;
+            border-radius: 50%;
+        }
+        
+        .particle.type-1 {
+            width: 2px;
+            height: 2px;
+            animation: float1 8s infinite linear;
+        }
+        
+        .particle.type-2 {
+            width: 1px;
+            height: 1px;
+            background: #ff00ff;
+            animation: float2 12s infinite linear;
+        }
+        
+        .particle.type-3 {
+            width: 3px;
+            height: 3px;
+            background: #ffff00;
+            animation: float3 6s infinite linear;
+        }
+        
+        @keyframes float1 {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes float2 {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(-50px) rotate(-360deg) scale(0); opacity: 0; }
+        }
+        
+        @keyframes float3 {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(200px) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Neural Network Background */
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .neural-node {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: pulse 3s infinite ease-in-out;
+        }
+        
+        .neural-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transform-origin: left center;
+            animation: dataFlow 4s infinite linear;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        @keyframes dataFlow {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Holographic Effects */
+        .holo-card {
+            background: linear-gradient(135deg, 
+                rgba(0, 255, 255, 0.1) 0%, 
+                rgba(255, 0, 255, 0.05) 25%,
+                rgba(255, 255, 0, 0.05) 50%,
+                rgba(0, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .holo-card:hover::before {
+            opacity: 0.7;
+            animation: borderGlow 2s infinite linear;
+        }
+        
+        .holo-card:hover {
+            transform: translateY(-15px) rotateX(10deg) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.1;
+        }
+        
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            color: #00ff00;
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            line-height: 1.2;
+            animation: matrixFall 10s infinite linear;
+        }
+        
+        @keyframes matrixFall {
+            to { top: 100%; }
+        }
+        
+        /* Advanced Glitch Effects */
+        .glitch {
+            position: relative;
+            color: #00ffff;
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: #ffff00;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            1%, 13% { transform: translate(-2px, 2px); }
+            16%, 48% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            1%, 19% { transform: translate(2px, -2px); }
+            22%, 61% { transform: translate(-2px, 2px); }
+        }
+        
+        /* Quantum Loading Animation */
+        .quantum-loader {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin: 20px auto;
+        }
+        
+        .quantum-loader::before,
+        .quantum-loader::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top: 3px solid #00ffff;
+            border-radius: 50%;
+            animation: quantumSpin 1s linear infinite;
+        }
+        
+        .quantum-loader::after {
+            border-top: 3px solid #ff00ff;
+            animation-direction: reverse;
+            animation-duration: 0.8s;
+        }
+        
+        @keyframes quantumSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        /* Advanced Skill Visualization */
+        .skill-orb {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.8), rgba(0, 255, 255, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 20px auto;
+            animation: orbFloat 3s ease-in-out infinite;
+        }
+        
+        .skill-orb::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: orbRotate 4s linear infinite;
+        }
+        
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+        
+        @keyframes orbRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Holographic Text */
+        .holo-text {
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: holoShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes holoShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* 3D Perspective Cards */
+        .perspective-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .perspective-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Terminal Window */
+        .terminal {
+            background: #000;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Space Mono', monospace;
+            color: #00ff00;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminal::before {
+            content: '● ● ●';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: #ff5f56;
+            font-size: 12px;
+        }
+        
+        .terminal-line {
+            margin: 5px 0;
+            opacity: 0;
+            animation: terminalType 0.5s forwards;
+        }
+        
+        @keyframes terminalType {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .glitch { font-size: 2.5rem; }
+            .skill-orb { width: 80px; height: 80px; }
+            .holo-card:hover { transform: translateY(-10px); }
+        }
+        
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 255, 255, 0.2);
+            z-index: 1000;
+        }
+        
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+        
+        .loading-text {
+            color: #00ffff;
+            font-size: 24px;
+            margin-top: 20px;
+            animation: loadingPulse 1.5s infinite;
+        }
+        
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Navigation Preloader */
+        .nav-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 15000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-preloader.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Code Animation Container */
+        .code-animation {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            background: rgba(0, 20, 40, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        /* Terminal Header */
+        .terminal-header {
+            height: 30px;
+            background: rgba(0, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .terminal-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff5f56;
+        }
+        
+        .terminal-dot:nth-child(2) { background: #ffbd2e; }
+        .terminal-dot:nth-child(3) { background: #27ca3f; }
+        
+        /* Code Lines */
+        .code-lines {
+            padding: 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .code-line {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: codeAppear 0.8s ease forwards;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .code-line::before {
+            content: attr(data-line);
+            position: absolute;
+            left: -30px;
+            color: rgba(0, 255, 255, 0.3);
+            width: 20px;
+            text-align: right;
+        }
+        
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .function { color: #50fa7b; }
+        .comment { color: #6272a4; }
+        .variable { color: #8be9fd; }
+        .operator { color: #ff5555; }
+        
+        @keyframes codeAppear {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Binary Rain */
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .binary-column {
+            position: absolute;
+            top: -100%;
+            color: rgba(0, 255, 255, 0.6);
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            line-height: 1.2;
+            animation: binaryFall 3s linear infinite;
+        }
+        
+        @keyframes binaryFall {
+            to { top: 100%; }
+        }
+        
+        /* Progress Indicators */
+        .progress-container {
+            width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00);
+            border-radius: 2px;
+            width: 0%;
+            animation: progressFill 2s ease-in-out forwards;
+        }
+        
+        @keyframes progressFill {
+            to { width: 100%; }
+        }
+        
+        /* Loading Steps */
+        .loading-steps {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .loading-step {
+            color: rgba(0, 255, 255, 0.6);
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            margin: 5px 0;
+            opacity: 0;
+            animation: stepAppear 0.5s ease forwards;
+        }
+        
+        .loading-step.active {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .loading-step.complete {
+            color: #50fa7b;
+        }
+        
+        @keyframes stepAppear {
+            to { opacity: 1; }
+        }
+        
+        /* Geometric Loader */
+        .geometric-loader {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+        }
+        
+        .geometric-shape {
+            position: absolute;
+            border: 2px solid transparent;
+        }
+        
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            border-top: 2px solid #00ffff;
+            border-radius: 50%;
+            animation: rotate 2s linear infinite;
+        }
+        
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            top: 10px;
+            left: 10px;
+            border-right: 2px solid #ff00ff;
+            border-radius: 50%;
+            animation: rotate 1.5s linear infinite reverse;
+        }
+        
+        .shape-3 {
+            width: 40px;
+            height: 40px;
+            top: 20px;
+            left: 20px;
+            border-bottom: 2px solid #ffff00;
+            border-radius: 50%;
+            animation: rotate 1s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Pulse Effect */
+        .pulse-ring {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .pulse-ring:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .pulse-ring:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="quantum-loader"></div>
+        <div class="loading-text orbitron">INITIALIZING QUANTUM INTERFACE...</div>
+    </div>
+    
+    <!-- Navigation Preloader -->
+    <div id="navPreloader" class="nav-preloader">
+        <!-- Code Animation -->
+        <div class="code-animation">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+                    <div class="terminal-dot"></div>
+                </div>
+            </div>
+            <div class="code-lines" id="codeLines">
+                <!-- Code lines will be dynamically generated -->
+            </div>
+            <div class="binary-rain" id="binaryRain">
+                <!-- Binary columns will be dynamically generated -->
+            </div>
+        </div>
+        
+        <!-- Progress Container -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="loading-steps" id="loadingSteps">
+                <div class="loading-step">Compiling quantum algorithms...</div>
+                <div class="loading-step">Initializing neural networks...</div>
+                <div class="loading-step">Loading blockchain protocols...</div>
+                <div class="loading-step">Rendering interface...</div>
+            </div>
+        </div>
+        
+        <!-- Geometric Loader -->
+        <div class="geometric-loader">
+            <div class="geometric-shape shape-1"></div>
+            <div class="geometric-shape shape-2"></div>
+            <div class="geometric-shape shape-3"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+        </div>
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    
+    <!-- Scroll Progress -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+    
+    <!-- Neural Network Background -->
+    <div class="neural-network" id="neuralNetwork"></div>
+    
+    <!-- Matrix Rain -->
+    <div class="matrix-rain" id="matrixRain"></div>
+    
+    <!-- Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-30 backdrop-blur-xl border-b border-cyan-500 border-opacity-30">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="orbitron text-2xl font-bold holo-text">JADE.RUFO.EXE</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-cyan-400 transition-all duration-300 relative group">
+                        <span>HOME</span>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+                    </a>
+                    <a href="#about" class="hover:text-cyan-400 transition-all duration-300 relative group">
+                        <span>ABOUT</span>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+                    </a>
+                    <a href="#skills" class="hover:text-cyan-400 transition-all duration-300 relative group">
+                        <span>SKILLS</span>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+                    </a>
+                    <a href="#projects" class="hover:text-cyan-400 transition-all duration-300 relative group">
+                        <span>PROJECTS</span>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+                    </a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-all duration-300 relative group">
+                        <span>CONTACT</span>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+                    </a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-2xl hover:text-cyan-400 transition-colors">⚡</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10">
+        <div class="text-center px-6 max-w-6xl mx-auto">
+            <div class="mb-12">
+                <div class="relative w-40 h-40 mx-auto">
+                    <!-- Profile Photo Container -->
+                    <div id="profileContainer" class="w-40 h-40 rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-yellow-400 flex items-center justify-center text-5xl font-bold orbitron relative overflow-hidden cursor-pointer group">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-yellow-400 animate-spin"></div>
+                        <div class="relative z-10 bg-black rounded-full w-32 h-32 flex items-center justify-center overflow-hidden">
+                            <img id="profileImage" class="w-full h-full object-cover rounded-full hidden" alt="Profile Photo">
+                            <span id="profileInitials" class="text-white">JR</span>
+                        </div>
+                        <!-- Upload Overlay -->
+                        <div class="absolute inset-0 bg-black bg-opacity-70 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">📷</div>
+                                <div class="text-xs orbitron">UPLOAD</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden File Input -->
+                    <input type="file" id="profileUpload" accept="image/*" class="hidden">
+                    
+                    <!-- Upload Instructions -->
+                    <div class="text-center mt-4">
+                        <p class="text-sm text-gray-400 orbitron">Click to upload your quantum profile</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="glitch orbitron mb-8" data-text="JADE L. RUFO">
+                JADE L. RUFO
+            </h1>
+            
+            <div class="text-3xl md:text-4xl mb-8 holo-text orbitron">
+                <span id="quantumTypewriter"></span>
+            </div>
+            
+            <p class="text-xl md:text-2xl mb-12 max-w-4xl mx-auto text-gray-300 leading-relaxed">
+                Quantum Software Architect • AI Systems Engineer • Blockchain Pioneer
+                <br>
+                <span class="text-cyan-400">Architecting the future of digital consciousness</span>
+            </p>
+            
+            <div class="terminal max-w-2xl mx-auto mb-12">
+                <div class="terminal-line" style="animation-delay: 0.5s;">$ whoami</div>
+                <div class="terminal-line" style="animation-delay: 1s;">jade_rufo@quantum-dev:~$ Senior Software Architect</div>
+                <div class="terminal-line" style="animation-delay: 1.5s;">$ cat specialties.txt</div>
+                <div class="terminal-line" style="animation-delay: 2s;">AI/ML • Blockchain • Cloud Architecture • Quantum Computing</div>
+                <div class="terminal-line" style="animation-delay: 2.5s;">$ status</div>
+                <div class="terminal-line" style="animation-delay: 3s;">Ready to revolutionize your digital infrastructure ⚡</div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="scrollToSection('projects')" class="group relative px-8 py-4 bg-transparent border-2 border-cyan-400 text-cyan-400 rounded-lg orbitron font-semibold overflow-hidden transition-all duration-300 hover:text-black">
+                    <span class="relative z-10">EXPLORE PROJECTS</span>
+                    <div class="absolute inset-0 bg-cyan-400 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                </button>
+                <button onclick="scrollToSection('contact')" class="group relative px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg orbitron font-semibold overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/50">
+                    <span class="relative z-10">INITIATE CONTACT</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-5xl font-bold text-center mb-16 holo-text">SYSTEM.PROFILE</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Main Profile -->
+                <div class="lg:col-span-2">
+                    <div class="holo-card p-8 rounded-2xl mb-8">
+                        <h3 class="orbitron text-3xl font-bold mb-6 text-cyan-400">Quantum Software Architect</h3>
+                        <p class="text-lg mb-6 leading-relaxed">
+                            I am a visionary software architect specializing in cutting-edge technologies that push the boundaries of what's possible. My expertise spans across quantum computing principles, advanced AI systems, and next-generation blockchain architectures.
+                        </p>
+                        <p class="text-lg mb-6 leading-relaxed">
+                            With over 7 years of experience in enterprise-scale software development, I've led teams in creating revolutionary solutions that have transformed entire industries. My approach combines theoretical computer science with practical engineering excellence.
+                        </p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-8">
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Location:</strong> Global Remote</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-purple-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Experience:</strong> 7+ Years</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Projects:</strong> 100+ Delivered</span>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Clients:</strong> 50+ Enterprises</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-red-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Team Size:</strong> 25+ Developers</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+                                    <span><strong>Availability:</strong> Open for Projects</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specializations -->
+                <div class="space-y-6">
+                    <div class="perspective-card">
+                        <div class="card-inner">
+                            <div class="card-front holo-card p-6 rounded-xl">
+                                <div class="text-4xl mb-4">🧠</div>
+                                <h4 class="orbitron text-xl font-semibold mb-3 text-cyan-400">AI/ML Systems</h4>
+                                <p>Advanced neural networks and machine learning architectures</p>
+                            </div>
+                            <div class="card-back holo-card p-6 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600">
+                                <h4 class="orbitron text-lg font-semibold mb-3">Technologies:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• TensorFlow & PyTorch</li>
+                                    <li>• Computer Vision</li>
+                                    <li>• NLP & Transformers</li>
+                                    <li>• Reinforcement Learning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="perspective-card">
+                        <div class="card-inner">
+                            <div class="card-front holo-card p-6 rounded-xl">
+                                <div class="text-4xl mb-4">⛓️</div>
+                                <h4 class="orbitron text-xl font-semibold mb-3 text-cyan-400">Blockchain</h4>
+                                <p>Decentralized systems and smart contract development</p>
+                            </div>
+                            <div class="card-back holo-card p-6 rounded-xl bg-gradient-to-br from-green-600 to-teal-600">
+                                <h4 class="orbitron text-lg font-semibold mb-3">Expertise:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Ethereum & Solidity</li>
+                                    <li>• DeFi Protocols</li>
+                                    <li>• NFT Marketplaces</li>
+                                    <li>• Cross-chain Solutions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="perspective-card">
+                        <div class="card-inner">
+                            <div class="card-front holo-card p-6 rounded-xl">
+                                <div class="text-4xl mb-4">☁️</div>
+                                <h4 class="orbitron text-xl font-semibold mb-3 text-cyan-400">Cloud Architecture</h4>
+                                <p>Scalable cloud-native solutions and microservices</p>
+                            </div>
+                            <div class="card-back holo-card p-6 rounded-xl bg-gradient-to-br from-orange-600 to-red-600">
+                                <h4 class="orbitron text-lg font-semibold mb-3">Platforms:</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• AWS & Azure</li>
+                                    <li>• Kubernetes</li>
+                                    <li>• Serverless Computing</li>
+                                    <li>• DevOps & CI/CD</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-5xl font-bold text-center mb-16 holo-text">QUANTUM.ABILITIES</h2>
+            
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="skill-orb">
+                        <div class="orbitron font-bold text-lg">95%</div>
+                    </div>
+                    <h3 class="orbitron text-xl font-semibold text-cyan-400 mb-2">Python</h3>
+                    <p class="text-sm text-gray-400">Advanced AI/ML Development</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="skill-orb" style="background: radial-gradient(circle at 30% 30%, rgba(255, 0, 255, 0.8), rgba(255, 0, 255, 0.2));">
+                        <div class="orbitron font-bold text-lg">92%</div>
+                    </div>
+                    <h3 class="orbitron text-xl font-semibold text-purple-400 mb-2">JavaScript</h3>
+                    <p class="text-sm text-gray-400">Full-Stack Development</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="skill-orb" style="background: radial-gradient(circle at 30% 30%, rgba(255, 255, 0, 0.8), rgba(255, 255, 0, 0.2));">
+                        <div class="orbitron font-bold text-lg">88%</div>
+                    </div>
+                    <h3 class="orbitron text-xl font-semibold text-yellow-400 mb-2">Solidity</h3>
+                    <p class="text-sm text-gray-400">Smart Contracts</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="skill-orb" style="background: radial-gradient(circle at 30% 30%, rgba(0, 255, 0, 0.8), rgba(0, 255, 0, 0.2));">
+                        <div class="orbitron font-bold text-lg">90%</div>
+                    </div>
+                    <h3 class="orbitron text-xl font-semibold text-green-400 mb-2">Cloud</h3>
+                    <p class="text-sm text-gray-400">AWS/Azure Architecture</p>
+                </div>
+            </div>
+            
+            <!-- Advanced Skills Matrix -->
+            <div class="holo-card p-8 rounded-2xl">
+                <h3 class="orbitron text-2xl font-bold mb-8 text-center text-cyan-400">TECHNOLOGY MATRIX</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="orbitron text-lg font-semibold mb-4 text-purple-400">LANGUAGES</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>Python</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" style="width: 95%; animation: fillBar 2s ease-out;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>TypeScript</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-purple-400 to-pink-500 rounded-full" style="width: 92%; animation: fillBar 2s ease-out 0.2s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Rust</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-orange-400 to-red-500 rounded-full" style="width: 85%; animation: fillBar 2s ease-out 0.4s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Go</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-400 to-teal-500 rounded-full" style="width: 80%; animation: fillBar 2s ease-out 0.6s both;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="orbitron text-lg font-semibold mb-4 text-cyan-400">FRAMEWORKS</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>React/Next.js</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full" style="width: 94%; animation: fillBar 2s ease-out 0.8s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>TensorFlow</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full" style="width: 90%; animation: fillBar 2s ease-out 1s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Docker/K8s</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width: 88%; animation: fillBar 2s ease-out 1.2s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>GraphQL</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-pink-400 to-red-500 rounded-full" style="width: 85%; animation: fillBar 2s ease-out 1.4s both;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="orbitron text-lg font-semibold mb-4 text-yellow-400">DATABASES</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>PostgreSQL</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-400 to-blue-500 rounded-full" style="width: 92%; animation: fillBar 2s ease-out 1.6s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>MongoDB</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-500 to-teal-500 rounded-full" style="width: 88%; animation: fillBar 2s ease-out 1.8s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Redis</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-red-400 to-pink-500 rounded-full" style="width: 85%; animation: fillBar 2s ease-out 2s both;"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Neo4j</span>
+                                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full" style="width: 78%; animation: fillBar 2s ease-out 2.2s both;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-5xl font-bold text-center mb-16 holo-text">QUANTUM.PROJECTS</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="holo-card p-8 rounded-2xl group">
+                    <div class="relative mb-6 overflow-hidden rounded-xl">
+                        <div class="h-64 bg-gradient-to-br from-cyan-500 via-purple-500 to-pink-500 flex items-center justify-center relative">
+                            <div class="text-8xl opacity-20 absolute">🧠</div>
+                            <div class="text-6xl z-10">🚀</div>
+                            <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold mb-4 text-cyan-400">NeuroQuantum AI Platform</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Revolutionary AI platform combining quantum computing principles with neural networks for unprecedented processing capabilities. Features real-time learning, quantum entanglement simulation, and consciousness modeling.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-cyan-500 bg-opacity-20 text-cyan-400 rounded-full text-sm orbitron">Python</span>
+                        <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded-full text-sm orbitron">Quantum</span>
+                        <span class="px-3 py-1 bg-pink-500 bg-opacity-20 text-pink-400 rounded-full text-sm orbitron">TensorFlow</span>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-400 rounded-full text-sm orbitron">React</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 px-6 py-3 rounded-lg orbitron font-semibold transition-all duration-300 transform hover:scale-105">
+                            LIVE DEMO
+                        </button>
+                        <button class="px-6 py-3 border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black rounded-lg orbitron font-semibold transition-all duration-300">
+                            CODE →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="holo-card p-8 rounded-2xl group">
+                    <div class="relative mb-6 overflow-hidden rounded-xl">
+                        <div class="h-64 bg-gradient-to-br from-green-500 via-teal-500 to-blue-500 flex items-center justify-center relative">
+                            <div class="text-8xl opacity-20 absolute">⛓️</div>
+                            <div class="text-6xl z-10">🌐</div>
+                            <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold mb-4 text-green-400">DeFi Quantum Exchange</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Next-generation decentralized exchange utilizing quantum-resistant cryptography and AI-powered trading algorithms. Features cross-chain compatibility, zero-knowledge proofs, and automated market making.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded-full text-sm orbitron">Solidity</span>
+                        <span class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-full text-sm orbitron">Web3.js</span>
+                        <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded-full text-sm orbitron">IPFS</span>
+                        <span class="px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-400 rounded-full text-sm orbitron">GraphQL</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 px-6 py-3 rounded-lg orbitron font-semibold transition-all duration-300 transform hover:scale-105">
+                            LIVE DEMO
+                        </button>
+                        <button class="px-6 py-3 border border-green-400 text-green-400 hover:bg-green-400 hover:text-black rounded-lg orbitron font-semibold transition-all duration-300">
+                            CODE →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="holo-card p-8 rounded-2xl group">
+                    <div class="relative mb-6 overflow-hidden rounded-xl">
+                        <div class="h-64 bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 flex items-center justify-center relative">
+                            <div class="text-8xl opacity-20 absolute">📊</div>
+                            <div class="text-6xl z-10">⚡</div>
+                            <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold mb-4 text-orange-400">Quantum Analytics Engine</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Real-time data processing engine capable of analyzing petabytes of information using quantum algorithms. Features predictive modeling, anomaly detection, and multi-dimensional visualization.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-orange-500 bg-opacity-20 text-orange-400 rounded-full text-sm orbitron">Rust</span>
+                        <span class="px-3 py-1 bg-red-500 bg-opacity-20 text-red-400 rounded-full text-sm orbitron">Apache Kafka</span>
+                        <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded-full text-sm orbitron">D3.js</span>
+                        <span class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-full text-sm orbitron">PostgreSQL</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 px-6 py-3 rounded-lg orbitron font-semibold transition-all duration-300 transform hover:scale-105">
+                            LIVE DEMO
+                        </button>
+                        <button class="px-6 py-3 border border-orange-400 text-orange-400 hover:bg-orange-400 hover:text-black rounded-lg orbitron font-semibold transition-all duration-300">
+                            CODE →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="holo-card p-8 rounded-2xl group">
+                    <div class="relative mb-6 overflow-hidden rounded-xl">
+                        <div class="h-64 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center relative">
+                            <div class="text-8xl opacity-20 absolute">🔒</div>
+                            <div class="text-6xl z-10">🛡️</div>
+                            <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <h3 class="orbitron text-2xl font-bold mb-4 text-indigo-400">Quantum Security Suite</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Comprehensive cybersecurity platform utilizing quantum cryptography and AI-powered threat detection. Features quantum key distribution, post-quantum encryption, and autonomous incident response.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-indigo-500 bg-opacity-20 text-indigo-400 rounded-full text-sm orbitron">C++</span>
+                        <span class="px-3 py-1 bg-purple-500 bg-opacity-20 text-purple-400 rounded-full text-sm orbitron">Quantum</span>
+                        <span class="px-3 py-1 bg-pink-500 bg-opacity-20 text-pink-400 rounded-full text-sm orbitron">OpenSSL</span>
+                        <span class="px-3 py-1 bg-cyan-500 bg-opacity-20 text-cyan-400 rounded-full text-sm orbitron">Docker</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 px-6 py-3 rounded-lg orbitron font-semibold transition-all duration-300 transform hover:scale-105">
+                            LIVE DEMO
+                        </button>
+                        <button class="px-6 py-3 border border-indigo-400 text-indigo-400 hover:bg-indigo-400 hover:text-black rounded-lg orbitron font-semibold transition-all duration-300">
+                            CODE →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <h2 class="orbitron text-5xl font-bold text-center mb-16 holo-text">QUANTUM.CONTACT</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="holo-card p-8 rounded-2xl">
+                        <h3 class="orbitron text-3xl font-bold mb-6 holo-text">Initialize Connection</h3>
+                        <p class="text-xl mb-8 text-gray-300 leading-relaxed">
+                            Ready to architect the future together? Let's create quantum-level solutions that transcend conventional boundaries and redefine what's possible in the digital realm.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-6 group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
+                                    📧
+                                </div>
+                                <div>
+                                    <div class="orbitron font-semibold text-lg">Quantum Mail</div>
+                                    <div class="text-cyan-400 text-lg">jade.rufo@quantum.dev</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-6 group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
+                                    💼
+                                </div>
+                                <div>
+                                    <div class="orbitron font-semibold text-lg">Professional Network</div>
+                                    <div class="text-purple-400 text-lg">linkedin.com/in/jade-rufo-quantum</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-6 group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
+                                    🐙
+                                </div>
+                                <div>
+                                    <div class="orbitron font-semibold text-lg">Code Repository</div>
+                                    <div class="text-green-400 text-lg">github.com/jade-rufo-quantum</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-6 group">
+                                <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
+                                    🌐
+                                </div>
+                                <div>
+                                    <div class="orbitron font-semibold text-lg">Quantum Portfolio</div>
+                                    <div class="text-yellow-400 text-lg">jade-rufo.quantum-dev.io</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="holo-card p-8 rounded-2xl">
+                    <h3 class="orbitron text-2xl font-bold mb-8 text-center text-cyan-400">Quantum Communication Protocol</h3>
+                    <form id="quantumContactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold mb-3 orbitron">IDENTITY.NAME</label>
+                                <input type="text" name="name" required class="w-full px-4 py-4 bg-black bg-opacity-50 border border-cyan-400 border-opacity-30 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-20 transition-all duration-300" placeholder="Enter your designation">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-3 orbitron">QUANTUM.EMAIL</label>
+                                <input type="email" name="email" required class="w-full px-4 py-4 bg-black bg-opacity-50 border border-cyan-400 border-opacity-30 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-20 transition-all duration-300" placeholder="your@quantum.address">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 orbitron">PROJECT.CLASSIFICATION</label>
+                            <select name="project_type" class="w-full px-4 py-4 bg-black bg-opacity-50 border border-cyan-400 border-opacity-30 rounded-lg text-white focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-20 transition-all duration-300">
+                                <option value="">Select Project Type</option>
+                                <option value="ai_ml">AI/ML Development</option>
+                                <option value="blockchain">Blockchain Solutions</option>
+                                <option value="cloud">Cloud Architecture</option>
+                                <option value="quantum">Quantum Computing</option>
+                                <option value="consulting">Technical Consulting</option>
+                                <option value="other">Other Quantum Projects</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 orbitron">MISSION.OBJECTIVE</label>
+                            <input type="text" name="subject" required class="w-full px-4 py-4 bg-black bg-opacity-50 border border-cyan-400 border-opacity-30 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-20 transition-all duration-300" placeholder="Brief mission description">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 orbitron">DETAILED.TRANSMISSION</label>
+                            <textarea name="message" rows="6" required class="w-full px-4 py-4 bg-black bg-opacity-50 border border-cyan-400 border-opacity-30 rounded-lg text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-20 transition-all duration-300 resize-none" placeholder="Describe your quantum project requirements, timeline, and objectives..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 hover:from-cyan-600 hover:via-purple-600 hover:to-pink-600 px-8 py-4 rounded-lg orbitron font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/25">
+                            INITIATE QUANTUM TRANSMISSION
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-cyan-500 border-opacity-30 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="orbitron text-4xl font-bold mb-6 holo-text">JADE.RUFO.EXE</div>
+                <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Quantum Software Architect • AI Systems Engineer • Blockchain Pioneer
+                    <br>
+                    <span class="text-cyan-400">Building tomorrow's digital consciousness today</span>
+                </p>
+                
+                <div class="flex justify-center space-x-8 mb-8">
+                    <a href="#" class="group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                            💼
+                        </div>
+                    </a>
+                    <a href="#" class="group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                            🐙
+                        </div>
+                    </a>
+                    <a href="#" class="group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                            🐦
+                        </div>
+                    </a>
+                    <a href="#" class="group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
+                            📧
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 orbitron">
+                    &copy; 2024 JADE L. RUFO • QUANTUM SYSTEMS ARCHITECT • ALL RIGHTS RESERVED
+                </p>
+                <p class="text-sm text-gray-600 mt-2">
+                    Powered by Quantum Computing • Secured by Blockchain • Enhanced by AI
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Advanced Particle System
+        class QuantumParticleSystem {
+            constructor() {
+                this.particles = [];
+                this.container = document.getElementById('particlesContainer');
+                this.maxParticles = 100;
+                this.init();
+            }
+            
+            init() {
+                for (let i = 0; i < this.maxParticles; i++) {
+                    this.createParticle();
+                }
+                this.animate();
+            }
+            
+            createParticle() {
+                const particle = document.createElement('div');
+                const type = Math.floor(Math.random() * 3) + 1;
+                particle.className = `particle type-${type}`;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                this.container.appendChild(particle);
+                
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                        this.createParticle();
+                    }
+                }, (Math.random() * 5 + 5) * 1000);
+            }
+            
+            animate() {
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+        
+        // Neural Network Background
+        class NeuralNetwork {
+            constructor() {
+                this.container = document.getElementById('neuralNetwork');
+                this.nodes = [];
+                this.connections = [];
+                this.init();
+            }
+            
+            init() {
+                this.createNodes();
+                this.createConnections();
+            }
+            
+            createNodes() {
+                for (let i = 0; i < 20; i++) {
+                    const node = document.createElement('div');
+                    node.className = 'neural-node';
+                    node.style.left = Math.random() * 100 + '%';
+                    node.style.top = Math.random() * 100 + '%';
+                    node.style.animationDelay = Math.random() * 3 + 's';
+                    this.container.appendChild(node);
+                    this.nodes.push(node);
+                }
+            }
+            
+            createConnections() {
+                for (let i = 0; i < 15; i++) {
+                    const connection = document.createElement('div');
+                    connection.className = 'neural-connection';
+                    const width = Math.random() * 200 + 100;
+                    connection.style.width = width + 'px';
+                    connection.style.left = Math.random() * (100 - width/window.innerWidth*100) + '%';
+                    connection.style.top = Math.random() * 100 + '%';
+                    connection.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    connection.style.animationDelay = Math.random() * 4 + 's';
+                    this.container.appendChild(connection);
+                }
+            }
+        }
+        
+        // Matrix Rain Effect
+        class MatrixRain {
+            constructor() {
+                this.container = document.getElementById('matrixRain');
+                this.characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+                this.init();
+            }
+            
+            init() {
+                for (let i = 0; i < 15; i++) {
+                    this.createColumn();
+                }
+            }
+            
+            createColumn() {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDelay = Math.random() * 10 + 's';
+                column.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                
+                let text = '';
+                for (let i = 0; i < 20; i++) {
+                    text += this.characters.charAt(Math.floor(Math.random() * this.characters.length)) + '<br>';
+                }
+                column.innerHTML = text;
+                
+                this.container.appendChild(column);
+                
+                setTimeout(() => {
+                    if (column.parentNode) {
+                        column.parentNode.removeChild(column);
+                        this.createColumn();
+                    }
+                }, (Math.random() * 5 + 10) * 1000);
+            }
+        }
+        
+        // Custom Cursor
+        class QuantumCursor {
+            constructor() {
+                this.cursor = document.getElementById('cursor');
+                this.trails = [];
+                this.init();
+            }
+            
+            init() {
+                document.addEventListener('mousemove', (e) => {
+                    this.cursor.style.left = e.clientX + 'px';
+                    this.cursor.style.top = e.clientY + 'px';
+                    this.createTrail(e.clientX, e.clientY);
+                });
+                
+                document.addEventListener('mousedown', () => {
+                    this.cursor.style.transform = 'scale(0.8)';
+                });
+                
+                document.addEventListener('mouseup', () => {
+                    this.cursor.style.transform = 'scale(1)';
+                });
+            }
+            
+            createTrail(x, y) {
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                trail.style.left = x + 'px';
+                trail.style.top = y + 'px';
+                document.body.appendChild(trail);
+                
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                    trail.style.transform = 'scale(0)';
+                    setTimeout(() => {
+                        if (trail.parentNode) {
+                            trail.parentNode.removeChild(trail);
+                        }
+                    }, 300);
+                }, 100);
+            }
+        }
+        
+        // Quantum Typewriter
+        class QuantumTypewriter {
+            constructor() {
+                this.element = document.getElementById('quantumTypewriter');
+                this.phrases = [
+                    'QUANTUM SOFTWARE ARCHITECT',
+                    'AI SYSTEMS ENGINEER',
+                    'BLOCKCHAIN PIONEER',
+                    'CLOUD ARCHITECT',
+                    'QUANTUM COMPUTING SPECIALIST',
+                    'NEURAL NETWORK DESIGNER',
+                    'DIGITAL CONSCIOUSNESS CREATOR'
+                ];
+                this.currentPhrase = 0;
+                this.currentChar = 0;
+                this.isDeleting = false;
+                this.init();
+            }
+            
+            init() {
+                this.type();
+            }
+            
+            type() {
+                const current = this.phrases[this.currentPhrase];
+                
+                if (this.isDeleting) {
+                    this.element.textContent = current.substring(0, this.currentChar - 1);
+                    this.currentChar--;
+                } else {
+                    this.element.textContent = current.substring(0, this.currentChar + 1);
+                    this.currentChar++;
+                }
+                
+                let typeSpeed = this.isDeleting ? 50 : 100;
+                
+                if (!this.isDeleting && this.currentChar === current.length) {
+                    typeSpeed = 3000;
+                    this.isDeleting = true;
+                } else if (this.isDeleting && this.currentChar === 0) {
+                    this.isDeleting = false;
+                    this.currentPhrase = (this.currentPhrase + 1) % this.phrases.length;
+                    typeSpeed = 500;
+                }
+                
+                setTimeout(() => this.type(), typeSpeed);
+            }
+        }
+        
+        // Scroll Progress
+        function updateScrollProgress() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        }
+        
+        // Navigation Preloader System
+        class NavigationPreloader {
+            constructor() {
+                this.preloader = document.getElementById('navPreloader');
+                this.codeLines = document.getElementById('codeLines');
+                this.binaryRain = document.getElementById('binaryRain');
+                this.loadingSteps = document.getElementById('loadingSteps');
+                this.progressFill = document.getElementById('progressFill');
+                this.isActive = false;
+                this.codeSnippets = [
+                    { line: '1', code: '<span class="keyword">import</span> <span class="variable">quantum</span> <span class="keyword">from</span> <span class="string">\'./core\'</span>' },
+                    { line: '2', code: '<span class="keyword">class</span> <span class="function">QuantumProcessor</span>:' },
+                    { line: '3', code: '    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="variable">self</span>):' },
+                    { line: '4', code: '        <span class="variable">self</span>.<span class="variable">state</span> <span class="operator">=</span> <span class="string">\'superposition\'</span>' },
+                    { line: '5', code: '        <span class="variable">self</span>.<span class="function">initialize_qubits</span>()' },
+                    { line: '6', code: '' },
+                    { line: '7', code: '    <span class="keyword">def</span> <span class="function">process</span>(<span class="variable">self</span>, <span class="variable">data</span>):' },
+                    { line: '8', code: '        <span class="comment"># Quantum processing algorithm</span>' },
+                    { line: '9', code: '        <span class="keyword">return</span> <span class="variable">self</span>.<span class="function">entangle</span>(<span class="variable">data</span>)' }
+                ];
+                this.init();
+            }
+            
+            init() {
+                this.setupNavigationListeners();
+                this.createBinaryRain();
+            }
+            
+            setupNavigationListeners() {
+                // Add listeners to all navigation links
+                const navLinks = document.querySelectorAll('nav a[href^="#"], button[onclick*="scrollToSection"]');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        if (!this.isActive) {
+                            this.show();
+                        }
+                    });
+                });
+            }
+            
+            show() {
+                if (this.isActive) return;
+                this.isActive = true;
+                
+                // Reset animations
+                this.resetAnimations();
+                
+                // Show preloader
+                this.preloader.classList.add('active');
+                
+                // Start animations sequence
+                this.animateCode();
+                this.animateSteps();
+                
+                // Hide after animation completes
+                setTimeout(() => {
+                    this.hide();
+                }, 2500);
+            }
+            
+            hide() {
+                this.preloader.classList.remove('active');
+                setTimeout(() => {
+                    this.isActive = false;
+                }, 300);
+            }
+            
+            resetAnimations() {
+                // Clear existing code lines
+                this.codeLines.innerHTML = '';
+                
+                // Reset progress bar
+                this.progressFill.style.animation = 'none';
+                this.progressFill.offsetHeight; // Trigger reflow
+                this.progressFill.style.animation = 'progressFill 2s ease-in-out forwards';
+                
+                // Reset loading steps
+                const steps = this.loadingSteps.querySelectorAll('.loading-step');
+                steps.forEach(step => {
+                    step.classList.remove('active', 'complete');
+                });
+            }
+            
+            animateCode() {
+                this.codeSnippets.forEach((snippet, index) => {
+                    setTimeout(() => {
+                        const codeLine = document.createElement('div');
+                        codeLine.className = 'code-line';
+                        codeLine.setAttribute('data-line', snippet.line);
+                        codeLine.innerHTML = snippet.code;
+                        codeLine.style.animationDelay = '0s';
+                        this.codeLines.appendChild(codeLine);
+                    }, index * 150);
+                });
+            }
+            
+            animateSteps() {
+                const steps = this.loadingSteps.querySelectorAll('.loading-step');
+                steps.forEach((step, index) => {
+                    setTimeout(() => {
+                        step.classList.add('active');
+                        step.style.animationDelay = '0s';
+                        
+                        // Mark as complete after a short delay
+                        setTimeout(() => {
+                            step.classList.remove('active');
+                            step.classList.add('complete');
+                        }, 400);
+                    }, index * 500);
+                });
+            }
+            
+            createBinaryRain() {
+                for (let i = 0; i < 8; i++) {
+                    this.createBinaryColumn();
+                }
+            }
+            
+            createBinaryColumn() {
+                const column = document.createElement('div');
+                column.className = 'binary-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDelay = Math.random() * 3 + 's';
+                column.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                let binaryText = '';
+                for (let i = 0; i < 15; i++) {
+                    binaryText += Math.random() > 0.5 ? '1' : '0';
+                    if (i < 14) binaryText += '<br>';
+                }
+                column.innerHTML = binaryText;
+                
+                this.binaryRain.appendChild(column);
+                
+                // Remove and recreate after animation
+                setTimeout(() => {
+                    if (column.parentNode) {
+                        column.parentNode.removeChild(column);
+                        this.createBinaryColumn();
+                    }
+                }, (Math.random() * 2 + 2) * 1000);
+            }
+        }
+        
+        // Smooth Scrolling with Preloader
+        function scrollToSection(sectionId) {
+            // The preloader will be triggered by the navigation preloader system
+            setTimeout(() => {
+                document.getElementById(sectionId).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 300);
+        }
+        
+        // Contact Form Handler
+        function handleContactForm() {
+            const form = document.getElementById('quantumContactForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const button = this.querySelector('button[type="submit"]');
+                const originalText = button.textContent;
+                
+                button.textContent = 'TRANSMITTING QUANTUM DATA...';
+                button.disabled = true;
+                button.style.background = 'linear-gradient(45deg, #ff6b6b, #4ecdc4)';
+                
+                setTimeout(() => {
+                    button.textContent = 'TRANSMISSION SUCCESSFUL ✓';
+                    button.style.background = 'linear-gradient(45deg, #51cf66, #69db7c)';
+                    
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                        button.style.background = '';
+                        this.reset();
+                    }, 3000);
+                }, 2000);
+            });
+        }
+        
+        // Mobile Menu
+        function initMobileMenu() {
+            const menuBtn = document.getElementById('menuBtn');
+            // Mobile menu functionality would go here
+        }
+        
+        // Intersection Observer for Animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.holo-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                observer.observe(card);
+            });
+        }
+        
+        // Loading Screen
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 1000);
+            }, 3000);
+        }
+        
+        // Profile Upload Handler
+        class ProfileUploader {
+            constructor() {
+                this.profileContainer = document.getElementById('profileContainer');
+                this.profileUpload = document.getElementById('profileUpload');
+                this.profileImage = document.getElementById('profileImage');
+                this.profileInitials = document.getElementById('profileInitials');
+                this.init();
+            }
+            
+            init() {
+                // Click handler for profile container
+                this.profileContainer.addEventListener('click', () => {
+                    this.profileUpload.click();
+                });
+                
+                // File input change handler
+                this.profileUpload.addEventListener('change', (e) => {
+                    this.handleFileUpload(e);
+                });
+                
+                // Drag and drop handlers
+                this.profileContainer.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    this.profileContainer.style.transform = 'scale(1.05)';
+                });
+                
+                this.profileContainer.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    this.profileContainer.style.transform = 'scale(1)';
+                });
+                
+                this.profileContainer.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    this.profileContainer.style.transform = 'scale(1)';
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0 && files[0].type.startsWith('image/')) {
+                        this.processImage(files[0]);
+                    }
+                });
+            }
+            
+            handleFileUpload(e) {
+                const file = e.target.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    this.processImage(file);
+                }
+            }
+            
+            processImage(file) {
+                // Show loading state
+                this.profileInitials.textContent = '⚡';
+                this.profileInitials.style.animation = 'quantumSpin 1s linear infinite';
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    // Create image element to check dimensions
+                    const img = new Image();
+                    img.onload = () => {
+                        // Set the profile image
+                        this.profileImage.src = e.target.result;
+                        this.profileImage.classList.remove('hidden');
+                        this.profileInitials.style.display = 'none';
+                        
+                        // Add quantum effect
+                        this.profileImage.style.filter = 'brightness(1.1) contrast(1.1) saturate(1.2)';
+                        this.profileImage.style.animation = 'none';
+                        
+                        // Store in localStorage for persistence
+                        localStorage.setItem('quantumProfile', e.target.result);
+                        
+                        // Show success feedback
+                        this.showUploadSuccess();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            showUploadSuccess() {
+                // Create success notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-20 right-6 bg-gradient-to-r from-green-500 to-teal-500 text-white px-6 py-3 rounded-lg orbitron font-semibold z-50 transform translate-x-full transition-transform duration-300';
+                notification.innerHTML = '✓ QUANTUM PROFILE UPLOADED';
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 100);
+                
+                // Animate out and remove
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(full)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            loadSavedProfile() {
+                const savedProfile = localStorage.getItem('quantumProfile');
+                if (savedProfile) {
+                    this.profileImage.src = savedProfile;
+                    this.profileImage.classList.remove('hidden');
+                    this.profileInitials.style.display = 'none';
+                    this.profileImage.style.filter = 'brightness(1.1) contrast(1.1) saturate(1.2)';
+                }
+            }
+        }
+        
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all systems
+            new QuantumParticleSystem();
+            new NeuralNetwork();
+            new MatrixRain();
+            new QuantumCursor();
+            new QuantumTypewriter();
+            
+            // Initialize navigation preloader
+            new NavigationPreloader();
+            
+            // Initialize profile uploader
+            const profileUploader = new ProfileUploader();
+            profileUploader.loadSavedProfile();
+            
+            // Initialize other features
+            handleContactForm();
+            initMobileMenu();
+            initScrollAnimations();
+            hideLoadingScreen();
+            
+            // Event listeners
+            window.addEventListener('scroll', updateScrollProgress);
+            
+            // Add CSS animation keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fillBar {
+                    from { transform: scaleX(0); }
+                    to { transform: scaleX(1); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983eb1b8a28b8b4b',t:'MTc1ODY3OTI5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
